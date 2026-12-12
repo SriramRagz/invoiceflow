@@ -11,7 +11,7 @@ export function DashboardSkeleton() {
     <div className="space-y-6" aria-busy="true" aria-label="Loading dashboard">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="rounded-2xl border border-white/60 bg-white/70 p-5 shadow-lg shadow-indigo-500/5">
+          <div key={i} className="rounded-2xl border border-white/60 bg-white/70 p-5">
             <Skeleton className="size-10 rounded-xl" />
             <Skeleton className="mt-4 h-4 w-24" />
             <Skeleton className="mt-2 h-7 w-32" />
@@ -20,13 +20,13 @@ export function DashboardSkeleton() {
       </div>
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {[0, 1].map((i) => (
-          <div key={i} className="rounded-2xl border border-white/60 bg-white/70 p-5 shadow-lg shadow-indigo-500/5">
+          <div key={i} className="rounded-2xl border border-white/60 bg-white/70 p-5">
             <Skeleton className="h-4 w-28" />
             <Skeleton className="mt-4 h-7 w-full" />
           </div>
         ))}
       </div>
-      <div className="space-y-3 rounded-2xl border border-white/60 bg-white/70 p-5 shadow-lg shadow-indigo-500/5">
+      <div className="space-y-3 rounded-2xl border border-white/60 bg-white/70 p-5">
         <Skeleton className="h-5 w-36" />
         {[0, 1, 2, 3, 4].map((i) => (
           <Skeleton key={i} className="h-12 w-full" />
@@ -70,7 +70,7 @@ export function DashboardEmpty() {
 
   return (
     <GlassCard hoverable={false} className="flex flex-col items-center gap-4 py-12 text-center">
-      <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 text-white shadow-lg shadow-indigo-500/30">
+      <span className="flex size-14 items-center justify-center rounded-2xl bg-indigo-600 text-white">
         <Sparkles className="size-7" aria-hidden="true" />
       </span>
       <div className="max-w-md">

@@ -19,11 +19,11 @@ export interface GradientButtonProps extends Omit<HTMLMotionProps<'button'>, 'ch
 
 const variantClasses: Record<GradientButtonVariant, string> = {
   primary:
-    'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25 hover:shadow-lg hover:shadow-indigo-500/30',
+    'bg-indigo-600 text-white shadow-sm hover:bg-indigo-700',
   secondary:
-    'border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-indigo-200 hover:text-indigo-700',
+    'border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50 hover:text-slate-900',
   danger:
-    'bg-gradient-to-r from-rose-600 to-red-600 text-white shadow-md shadow-rose-500/25 hover:shadow-lg hover:shadow-rose-500/30',
+    'bg-rose-600 text-white shadow-sm hover:bg-rose-700',
   ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900',
 };
 

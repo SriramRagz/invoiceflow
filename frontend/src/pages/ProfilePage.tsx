@@ -34,7 +34,7 @@ function Avatar({ user }: { user: User }) {
     );
   }
   return (
-    <span className="flex size-20 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-2xl font-semibold text-white shadow-md ring-4 ring-white">
+    <span className="flex size-20 items-center justify-center rounded-full bg-indigo-600 text-2xl font-semibold text-white shadow-md ring-4 ring-white">
       {initial}
     </span>
   );

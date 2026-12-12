@@ -48,7 +48,7 @@ export interface AppShellProps {
 function Brand() {
   return (
     <Link to="/dashboard" className="flex items-center gap-2.5 px-2">
-      <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/30">
+      <span className="flex size-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
         <Receipt className="size-5" aria-hidden="true" />
       </span>
       <span className="text-lg font-semibold tracking-tight text-slate-900">InvoiceFlow</span>
@@ -66,10 +66,10 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
+              'group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
               isActive
-                ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25'
-                : 'text-slate-600 hover:bg-indigo-50 hover:text-indigo-700',
+                ? 'bg-indigo-50 text-indigo-700'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
             )
           }
         >
@@ -104,9 +104,9 @@ export function AppShell({ onLogout }: AppShellProps) {
   const initial = displayName.charAt(0).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50/40">
+    <div className="min-h-screen bg-background">
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200/70 bg-white/80 px-4 py-5 backdrop-blur-xl lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white px-4 py-5 lg:flex">
         <Brand />
         <div className="mt-8">
           <SidebarNav />
@@ -158,7 +158,7 @@ export function AppShell({ onLogout }: AppShellProps) {
 
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* Top bar */}
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200/70 bg-white/70 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-4 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6">
           <div className="flex items-center gap-2">
             <motion.button
               type="button"
@@ -188,7 +188,7 @@ export function AppShell({ onLogout }: AppShellProps) {
                 {user?.avatar_url ? (
                   <img src={user.avatar_url} alt="" className="size-7 rounded-full object-cover" />
                 ) : (
-                  <span className="flex size-7 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 text-xs font-semibold text-white">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-semibold text-white">
                     {initial}
                   </span>
                 )}

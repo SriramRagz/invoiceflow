@@ -43,7 +43,7 @@ interface StatCardProps {
 function StatCard({ icon, label, value }: StatCardProps) {
   return (
     <GlassCard className="flex items-center gap-4 p-5">
-      <div className="rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 p-2.5 text-white [&_svg]:size-5">
+      <div className="rounded-xl bg-indigo-600 p-2.5 text-white [&_svg]:size-5">
         {icon}
       </div>
       <div>

@@ -49,8 +49,8 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
+    --background: oklch(0.985 0.002 260);
+    --foreground: oklch(0.21 0.02 265);
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
@@ -60,11 +60,11 @@
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    --muted-foreground: oklch(0.52 0.02 265);
     --accent: oklch(0.962 0.018 272.314);
     --accent-foreground: oklch(0.457 0.24 277.023);
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
+    --border: oklch(0.915 0.006 265);
     --input: oklch(0.922 0 0);
     --ring: oklch(0.673 0.182 276.935);
     --chart-1: oklch(0.87 0 0);
@@ -72,7 +72,7 @@
     --chart-3: oklch(0.439 0 0);
     --chart-4: oklch(0.371 0 0);
     --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
+    --radius: 0.75rem;
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.511 0.262 276.966);
@@ -125,7 +125,8 @@
     @apply bg-background text-foreground;
     }
   html {
-    @apply font-sans;
+    @apply font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
     }
 }
 
@@ -136,3 +137,7 @@
   --normal-border: var(--border);
   --border-radius: var(--radius);
 }
+
+/* Money and numbers line up in columns */
+table td, table th, .tabular { font-variant-numeric: tabular-nums; }
+h1, h2, h3 { letter-spacing: -0.015em; }

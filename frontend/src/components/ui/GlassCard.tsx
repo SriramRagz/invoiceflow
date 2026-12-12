@@ -10,16 +10,16 @@ export interface GlassCardProps extends Omit<HTMLMotionProps<'div'>, 'children'>
 }
 
 /** Frosted-glass card with fade-in and hover elevation. */
-export function GlassCard({ children, className, hoverable = true, ...props }: GlassCardProps) {
+export function GlassCard({ children, className, hoverable = false, ...props }: GlassCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, ease: 'easeOut' }}
-      whileHover={hoverable ? { y: -4 } : undefined}
+      transition={{ duration: 0.2, ease: 'easeOut' }}
+      whileHover={hoverable ? { y: -2 } : undefined}
       className={cn(
-        'rounded-2xl border border-white/60 bg-white/70 p-6 shadow-lg shadow-indigo-500/5 backdrop-blur-xl transition-shadow',
-        hoverable && 'hover:shadow-xl hover:shadow-indigo-500/10',
+        'rounded-xl border border-slate-200/80 bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_1px_3px_rgba(15,23,42,0.06)] transition-shadow',
+        hoverable && 'hover:shadow-[0_4px_16px_rgba(15,23,42,0.08)]',
         className,
       )}
       {...props}

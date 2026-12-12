@@ -18,7 +18,7 @@ export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProp
       <MeshBackground />
       <PageWrapper className="max-w-md">
         <div className="mb-6 flex flex-col items-center gap-3 text-center">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-indigo-600 text-white">
             <Receipt className="size-6" aria-hidden="true" />
           </span>
           <span className="text-xl font-semibold tracking-tight text-slate-900">InvoiceFlow</span>
