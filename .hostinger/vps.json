@@ -1,0 +1,9 @@
+{
+  "virtual_machine_id": 2173019,
+  "ipv4": "189.31.37.160",
+  "domain": "srv2173019.hstgr.cloud",
+  "deploy": "ssh",
+  "project_name": "invoiceflow",
+  "path": "/opt/invoiceflow",
+  "compose_file": "docker-compose.prod.yml"
+}

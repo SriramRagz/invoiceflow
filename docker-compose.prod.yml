@@ -1,0 +1,68 @@
+# InvoiceFlow on a VPS behind an existing Traefik (Hostinger "Docker + Traefik" template).
+# Traefik terminates HTTPS (Let's Encrypt) and routes by path:
+#   https://$APP_DOMAIN/api/*, /health  -> backend
+#   https://$APP_DOMAIN/*               -> frontend (nginx serving the built SPA)
+# No container publishes a host port; only Traefik is exposed.
+# Secrets live in .env on the server (mode 600), never in git. See .env.example.
+name: invoiceflow
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg2://${DB_USER}:${DB_PASSWORD}@db:5432/${DB_NAME}
+      BACKEND_URL: https://${APP_DOMAIN}
+      FRONTEND_URL: https://${APP_DOMAIN}
+      ALLOWED_ORIGINS: https://${APP_DOMAIN}
+      # Only reachable through Traefik (no published port), so its forwarded IP is trusted.
+      FORWARDED_ALLOW_IPS: "*"
+    depends_on:
+      db:
+        condition: service_healthy
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.invoiceflow-api.rule=Host(`${APP_DOMAIN}`) && (PathPrefix(`/api`) || Path(`/health`))
+      - traefik.http.routers.invoiceflow-api.entrypoints=websecure
+      - traefik.http.routers.invoiceflow-api.tls.certresolver=letsencrypt
+      - traefik.http.routers.invoiceflow-api.priority=100
+      - traefik.http.services.invoiceflow-api.loadbalancer.server.port=8000
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Same origin as the site: the API is served under /api by Traefik.
+        VITE_API_URL: https://${APP_DOMAIN}
+    restart: unless-stopped
+    depends_on:
+      - backend
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.invoiceflow-web.rule=Host(`${APP_DOMAIN}`)
+      - traefik.http.routers.invoiceflow-web.entrypoints=websecure
+      - traefik.http.routers.invoiceflow-web.tls.certresolver=letsencrypt
+      - traefik.http.routers.invoiceflow-web.priority=10
+      - traefik.http.services.invoiceflow-web.loadbalancer.server.port=80
+
+volumes:
+  postgres_data:
